@@ -1,3 +1,31 @@
+"""
+===============================================================================
+Project:       Arybit ASI
+Module:        ASI Python Node API
+File:          asi-atlas-node-api/docs/scripts/tests/test_migrate.py
+Version:       14.1.2
+Description:   Python utility module test_migrate for the repository runtime.
+Author:        Arybit Technologies
+License:       Proprietary
+===============================================================================
+
+Responsibilities:
+    - Implement the test_migrate utility behavior used by this subsystem.
+
+Dependencies:
+    - Python standard library and declared project dependencies
+
+Security:
+    - Validate inputs and keep secrets and sensitive payloads out of logs
+
+Constraints:
+    - Preserve existing runtime and public interfaces
+
+===============================================================================
+"""
+
+
+from __future__ import annotations
 """Verify migration configuration, ordering, naming, and checksum validation.
 
 File: asi-atlas-node-api/docs/scripts/tests/test_migrate.py
@@ -5,7 +33,6 @@ Scenario:
     Exercise validation and file-based migration planning without a database connection.
 """
 
-from __future__ import annotations
 
 import hashlib
 from pathlib import Path

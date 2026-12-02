@@ -1,3 +1,31 @@
+"""
+===============================================================================
+Project:       Arybit ASI
+Module:        ASI Python Node API
+File:          asi-atlas-node-api/docs/scripts/tests/test_dev_runtime.py
+Version:       14.1.2
+Description:   Python utility module test_dev_runtime for the repository runtime.
+Author:        Arybit Technologies
+License:       Proprietary
+===============================================================================
+
+Responsibilities:
+    - Implement the test_dev_runtime utility behavior used by this subsystem.
+
+Dependencies:
+    - Python standard library and declared project dependencies
+
+Security:
+    - Validate inputs and keep secrets and sensitive payloads out of logs
+
+Constraints:
+    - Preserve existing runtime and public interfaces
+
+===============================================================================
+"""
+
+
+from __future__ import annotations
 """Verify runtime URL discovery, environment validation, and UI proxy allowlists.
 
 File: asi-atlas-node-api/docs/scripts/tests/test_dev_runtime.py
@@ -5,7 +33,6 @@ Scenario:
     Exercise local and Codespaces configuration, browser-safe URLs, and proxy paths.
 """
 
-from __future__ import annotations
 
 import unittest
 

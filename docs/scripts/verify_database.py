@@ -1,7 +1,34 @@
 #!/usr/bin/env python3
-"""Verify the configured MySQL/MariaDB schema and emit secret-free JSON evidence."""
+"""
+===============================================================================
+Project:       Arybit ASI
+Module:        ASI Python Node API
+File:          asi-atlas-node-api/docs/scripts/verify_database.py
+Version:       14.1.2
+Description:   Python utility module verify_database for the repository runtime.
+Author:        Arybit Technologies
+License:       Proprietary
+===============================================================================
+
+Responsibilities:
+    - Implement the verify_database utility behavior used by this subsystem.
+
+Dependencies:
+    - Python standard library and declared project dependencies
+
+Security:
+    - Validate inputs and keep secrets and sensitive payloads out of logs
+
+Constraints:
+    - Preserve existing runtime and public interfaces
+
+===============================================================================
+"""
+
 
 from __future__ import annotations
+"""Verify the configured MySQL/MariaDB schema and emit secret-free JSON evidence."""
+
 
 import argparse
 from datetime import datetime, timezone

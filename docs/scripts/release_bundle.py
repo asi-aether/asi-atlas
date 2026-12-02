@@ -1,11 +1,38 @@
 #!/usr/bin/env python3
+"""
+===============================================================================
+Project:       Arybit ASI
+Module:        ASI Python Node API
+File:          asi-atlas-node-api/docs/scripts/release_bundle.py
+Version:       14.1.2
+Description:   Python utility module release_bundle for the repository runtime.
+Author:        Arybit Technologies
+License:       Proprietary
+===============================================================================
+
+Responsibilities:
+    - Implement the release_bundle utility behavior used by this subsystem.
+
+Dependencies:
+    - Python standard library and declared project dependencies
+
+Security:
+    - Validate inputs and keep secrets and sensitive payloads out of logs
+
+Constraints:
+    - Preserve existing runtime and public interfaces
+
+===============================================================================
+"""
+
+
+from __future__ import annotations
 """Build a deterministic, path-safe source release archive with SHA-256 manifest.
 
 This tool excludes local secrets, VCS metadata, caches, runtime state and prior bundles.
 It performs a conservative heuristic scan; it is not a substitute for secret scanning,
 license review, or a Git-history audit.
 """
-from __future__ import annotations
 import argparse, hashlib, json, os, re, sys, zipfile
 from pathlib import Path, PurePosixPath
 from datetime import datetime, timezone
