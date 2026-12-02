@@ -68,6 +68,21 @@ def _app_connection(base: Connection, env: dict[str, str]) -> Connection:
 
 
 def verify(migration_dir: Path = ROOT / "geoaltersense" / "migrations") -> dict:
+    """Verify database reachability, schema state, network privacy, and account grants.
+
+    Args:
+        migration_dir: Directory containing the expected SQL migrations.
+
+    Returns:
+        Secret-free evidence report with individual check results and an overall status.
+
+    Raises:
+        MigrationError: If the database is unreachable, misconfigured, or inconsistent.
+        OSError: If required local configuration files cannot be read.
+
+    Side Effects:
+        Opens database client connections using separate migration and application users.
+    """
     env = dict(os.environ)
     migration_connection = load_connection(env)
     app_connection = _app_connection(migration_connection, env)
@@ -207,6 +222,14 @@ def verify(migration_dir: Path = ROOT / "geoaltersense" / "migrations") -> dict:
 
 
 def main() -> int:
+    """Run database verification and print or write its secret-free evidence report.
+
+    Returns:
+        Exit status: zero when all checks pass, otherwise one.
+
+    Side Effects:
+        Connects to the configured database and may write a JSON report file.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="write JSON evidence to this path")
     parser.add_argument("--migration-directory", type=Path, default=ROOT / "geoaltersense" / "migrations")
