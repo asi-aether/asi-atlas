@@ -4,7 +4,7 @@
 Project:       Arybit ASI
 Module:        ASI Python Node API
 File:          asi-atlas-node-api/aether-mercury/docs/scripts/release_bundle.py
-Version:       1.0.0.1.2
+Version:       1.0.0.2.0
 Description:   Python utility module release_bundle for the repository runtime.
 Author:        Arybit Technologies
 License:       Proprietary
